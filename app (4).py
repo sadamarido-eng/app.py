@@ -77,13 +77,13 @@ with st.form("input_form"):
 
     submit_button = st.form_submit_button("Kirim ke Tutor")
 
-# Proses API Instan Menggunakan Gemini 3.5 Flash
+# Proses API Instan Menggunakan Gemini 2.5 Flash
 if submit_button:
     if not client:
         st.error("Silakan masukkan API Key terlebih dahulu.")
     else:
         with st.spinner("Sedang berpikir..."):
-            selected_model = "gemini-3.5-flash"
+            selected_model = "gemini-2.5-flash"
             try:
                 response = client.models.generate_content(
                     model=selected_model,
