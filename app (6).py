@@ -65,7 +65,7 @@ with st.form("input_form"):
 
     submit_button = st.form_submit_button("Kirim")
 
-# Proses API menggunakan model gemini-1.5-flash yang dijamin kompatibel penuh & super cepat
+# Proses API menggunakan model gemini-2.5-flash yang dijamin kompatibel penuh & super cepat
 if submit_button:
     if not api_key:
         st.error("Silakan masukkan API Key terlebih dahulu.")
@@ -73,7 +73,7 @@ if submit_button:
         with st.spinner("Sedang berpikir..."):
             try:
                 model = genai.GenerativeModel(
-                    model_name="gemini-1.5-flash",
+                    model_name="gemini-2.5-flash",
                     system_instruction=PROMPTS[menu]
                 )
                 response = model.generate_content(query)
